@@ -79,9 +79,9 @@ def password_matches(given: str) -> bool:
     password = _password()
     if password is None:
         return False
-    # compare fixed-size hashes so timing doesn't leak the password length
-    a = hashlib.sha256(given.encode()).digest()
-    b = hashlib.sha256(password.encode()).digest()
+    # derive fixed-size keys with a slow KDF before constant-time comparison
+    a = hashlib.pbkdf2_hmac("sha256", given.encode(), _secret(), 200_000)
+    b = hashlib.pbkdf2_hmac("sha256", password.encode(), _secret(), 200_000)
     return hmac.compare_digest(a, b)
 
 
