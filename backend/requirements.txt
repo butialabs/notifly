@@ -1,7 +1,7 @@
-fastapi==0.165.*
-uvicorn[standard]==0.55.*
+fastapi==0.168.*
+uvicorn[standard]==0.56.*
 sqlmodel==0.0.50
 apscheduler>=3.11.3,<4
-apprise>=2.3.0
+apprise>=2.4.0
 pydantic-settings>=2.16.4
 fast-flights==3.1.0
