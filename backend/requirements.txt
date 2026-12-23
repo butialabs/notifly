@@ -1,6 +1,6 @@
 fastapi==0.168.*
-uvicorn[standard]==0.56.*
-sqlmodel==0.0.50
+uvicorn[standard]==0.58.*
+sqlmodel==0.0.51
 apscheduler>=3.11.3,<4
 apprise>=2.4.0
 pydantic-settings>=2.16.4
